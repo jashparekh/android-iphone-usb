@@ -41,8 +41,9 @@ Early. The API will change.
 
 - The tests run against a simulated iPhone. It was written from the same notes as the library, so it cannot prove how a
   real one behaves.
-- This library has not yet been run on real hardware. The code it was taken from has read an iPhone 15 (iOS 27) from a
-  Pixel phone.
+- It has been tried on one pair of devices: a Pixel 8 Pro (Android 17) reading an iPhone 15 (iOS 27). Pairing, repeat
+  reads without a new Trust prompt, and nine minutes of continuous reads worked.
+- Pulling the cable during a read is only tested against the simulated iPhone.
 - iPads and other iPhone models are untested.
 - Services that need iOS 17's newer tunnel are not supported.
 
