@@ -1,0 +1,40 @@
+name: Device report
+description: Tell us how the sample app did on your devices
+title: "Device report: "
+labels: ["device report"]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not post serial numbers, IMEIs or other device ids. Cover them in screenshots.
+  - type: input
+    id: android
+    attributes:
+      label: Android device and version
+      placeholder: Pixel 8 Pro, Android 17
+    validations:
+      required: true
+  - type: input
+    id: iphone
+    attributes:
+      label: iPhone or iPad model and iOS version
+      placeholder: iPhone 15, iOS 27
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How far did it get?
+      options:
+        - Read everything
+        - Read some values
+        - Paired, but read nothing
+        - Did not pair
+        - Did not find the iPhone
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From `adb logcat -d -s IphoneUsb`. It holds steps and errors, not values from the iPhone.
+      render: text

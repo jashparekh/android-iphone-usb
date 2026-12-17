@@ -1,9 +1,28 @@
 # android-iphone-usb
 
+[![Build](https://github.com/jashparekh/android-iphone-usb/actions/workflows/build.yml/badge.svg)](https://github.com/jashparekh/android-iphone-usb/actions/workflows/build.yml)
+
 An Android library that talks to an iPhone or iPad over a USB cable. No root, no computer and no native code.
 
 It does on Android what `usbmuxd` and `libimobiledevice` do on a computer: it opens the USB link, handles the Trust
 prompt, starts an encrypted session and connects to services on the iPhone.
+
+## Install
+
+Add JitPack to the repositories in `settings.gradle.kts`:
+
+```kotlin
+maven("https://jitpack.io")
+```
+
+Then add the library:
+
+```kotlin
+implementation("com.github.jashparekh:android-iphone-usb:v0.1.0")
+```
+
+To try it without writing code, install the sample APK from the
+[latest release](https://github.com/jashparekh/android-iphone-usb/releases/latest).
 
 ## Use
 
@@ -41,13 +60,19 @@ Early. The API will change.
 
 - The tests run against a simulated iPhone. It was written from the same notes as the library, so it cannot prove how a
   real one behaves.
-- It has been tried on one pair of devices: a Pixel 8 Pro (Android 17) reading an iPhone 15 (iOS 27). Pairing, repeat
-  reads without a new Trust prompt, and nine minutes of continuous reads worked.
 - Pulling the cable during a read is only tested against the simulated iPhone.
-- iPads and other iPhone models are untested.
 - Services that need iOS 17's newer tunnel are not supported.
 
 `service` can reach services that change or erase the iPhone. The library has no calls for that itself.
+
+## Tested devices
+
+| Android device | iPhone or iPad | Pairing | Reads | Notes |
+|---|---|---|---|---|
+| Pixel 8 Pro, Android 17 | iPhone 15, iOS 27 | Works | Works | Repeat reads need no new Trust prompt. Nine minutes of continuous reads worked. |
+
+Tried another pair? Please [report it](https://github.com/jashparekh/android-iphone-usb/issues/new?template=device-report.yml),
+whether it worked or not.
 
 ## Build
 
