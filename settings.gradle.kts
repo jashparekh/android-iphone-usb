@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "android-iphone-usb"
 include(":library")
+include(":sample")

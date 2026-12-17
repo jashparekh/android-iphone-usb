@@ -30,6 +30,11 @@ Iphone.open(usbManager, device).use { iphone ->
 `store` is your `PairRecordStore`. It keeps one record per iPhone, so each iPhone asks for Trust only once. A record
 holds a private key that gives access to that iPhone: **store it encrypted**.
 
+The library uses Bouncy Castle, whose jars share some file names. If your app fails to package, exclude them as
+[the sample](sample/build.gradle.kts) does.
+
+[`sample`](sample) is a small app that reads a few values from an iPhone.
+
 ## Status
 
 Early. The API will change.
@@ -46,7 +51,7 @@ Early. The API will change.
 ## Build
 
 ```
-./gradlew :library:testDebugUnitTest :library:assembleRelease
+./gradlew :library:testDebugUnitTest :library:assembleRelease :sample:assembleDebug
 ```
 
 ## Credits
